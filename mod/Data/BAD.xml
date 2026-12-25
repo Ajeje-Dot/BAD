@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <Texture Id="BadDrone_Dif" Path="Data/BadDrone.png" />
+    <Texture Id="BadBody_Dif" Path="Data/BadBody.png" />
+    <Texture Id="BadBodyLeft_Dif" Path="Data/BadBodyLeft.png" />
+    <Texture Id="BadJaws_Dif" Path="Data/BadJaws.png" />
+    <Texture Id="BadTail_Dif" Path="Data/BadTail.png" />
+    <Texture Id="BadLamp_Dif" Path="Data/BadLamp.png" />
+    <Texture Id="BadEyes_Dif" Path="Data/BadEyes.png" />
+    <Texture Id="BadGlow_Dif" Path="Data/BadGlow.png" />
+    <Texture Id="BadSilt_Dif" Path="Data/BadSilt.png" />
+    <Texture Id="BadBay_Dif" Path="Data/BadBay.png" />
+    <Texture Id="BadCageOpen_Dif" Path="Data/BadCageOpen.png" />
+    <Texture Id="BadCageFront_Dif" Path="Data/BadCageFront.png" />
+    <Texture Id="BadCageDoor_Dif" Path="Data/BadCageDoor.png" />
+    <Texture Id="BadCageLamp_Dif" Path="Data/BadCageLamp.png" />
+    <Texture Id="BadConsole_Dif" Path="Data/BadConsole.png" />
+    <Texture Id="BadConsoleLever_Dif" Path="Data/BadConsoleLever.png" />
+    <Texture Id="BadConsoleEyes_Dif" Path="Data/BadConsoleEyes.png" />
+
+    <!-- The drone, an item like the drones of C.E.D., and made from one: CedDrone1 is the Mk I of that mod. -->
+    <BadDrone Id="BadDrone" Tier="2" Category="Equipment" Price="800" BatterySeconds="120" ChargeSeconds="120" Speed="9" Dash="14" Bite="0.4">
+        <SlotTypeRef Id="Tool" />
+        <DisplayName Value="B.A.D." />
+        <PrefabSummary>It's just a fishing station. With a bad temper. And teeth... lots of teeth. Somebody had nothing to do, and a C.E.D. It bites whatever moves near its cage. Keep the crew out of the water: it was told what to do, not what to avoid. Dock it in a B.A.D. Cage and turn on a B.A.D. Console.</PrefabSummary>
+        <ItemTypeFlag Type="Equipment" />
+        <ItemCharge CapacityKwh="10" DrawKw="0" />
+        <PhysicsProperties ImpactSound="MetalDenseLarge">
+            <Buoyancy>
+                <Force Value="1" />
+            </Buoyancy>
+        </PhysicsProperties>
+        <Crafting TimeSec="50" ItemsMade="1" Process="Crafting">
+            <Resource Quantity="1">
+                <ThingRef Id="CedDrone1"/>
+            </Resource>
+            <Resource Quantity="4">
+                <ThingRef Id="Steel"/>
+            </Resource>
+            <Resource Quantity="10">
+                <ThingRef Id="SteelScrews"/>
+            </Resource>
+            <Resource Quantity="1">
+                <ThingRef Id="Electronics"/>
+            </Resource>
+        </Crafting>
+        <Sprite SizeX="1.75" SizeY="1.2056" Layer="Items" Order="0">
+            <TextureRef Id="BadDrone_Dif" />
+        </Sprite>
+        <Colliders>
+            <CapsuleCollider IsTrigger="false" Layer="12" Rotation="0">
+                <Offset X="0" Y="0" />
+                <Size X="1.4" Y="0.6" />
+                <Direction Value="1" />
+            </CapsuleCollider>
+        </Colliders>
+    </BadDrone>
+
+    <!-- Under the hull only: 3 cells by 2 in open water, with hull blocks above the upper three. -->
+    <BadBay Id="BadBay" Tier="2" Category="Device" WorksInWater="true" Slots="1">
+        <!-- The cage charges the drone itself, with the power of its cable (5 kW while it charges, nothing when it is full or out): the game's own charging is all but off. -->
+        <ChargePowerUsage Value="0.0001" />
+        <SlotIcon>
+            <TextureRef Id="PowerOverlayIcon" />
+        </SlotIcon>
+        <Exclude Rule="Block" />
+        <Exclude Rule="Devices" />
+        <Exclude Rule="Furniture" />
+        <Placement Rule="UseBlocked" />
+        <DisplayName Value="B.A.D. Cage" />
+        <PrefabSummary>Holds and charges one B.A.D. A B.A.D. Console inside opens the floor. Goes outside, under the hull: 3 cells wide and 2 high. Takes its power, 5 kW while it charges, from a cable in the hull above it. Do not pet.</PrefabSummary>
+        <Sprite Name="Bay" Exterior="true" PivotX="0.5" PivotY="0.75" SizeX="3" SizeY="2" Layer="Devices" Order="1">
+            <TextureRef Id="BadBay_Dif" />
+        </Sprite>
+        <Sprite Name="Open" Exterior="true" PivotX="0.5" PivotY="0.75" SizeX="3" SizeY="2" Layer="Devices" Order="1">
+            <TextureRef Id="BadCageOpen_Dif" />
+        </Sprite>
+        <BodyTexture Id="BadBody_Dif" />
+        <BodyLeftTexture Id="BadBodyLeft_Dif" />
+        <JawsTexture Id="BadJaws_Dif" />
+        <TailTexture Id="BadTail_Dif" />
+        <LampTexture Id="BadLamp_Dif" />
+        <EyesTexture Id="BadEyes_Dif" />
+        <GlowTexture Id="BadGlow_Dif" />
+        <SiltTexture Id="BadSilt_Dif" />
+        <FrontTexture Id="BadCageFront_Dif" />
+        <DoorTexture Id="BadCageDoor_Dif" />
+        <WarningTexture Id="BadCageLamp_Dif" />
+        <PhysicsProperties Mass="2" Displacement="2" />
+        <Grids>
+            <Grid X="0" Y="0" />
+            <Grid X="-1" Y="0" />
+            <Grid X="1" Y="0" />
+            <Grid X="0" Y="-1" />
+            <Grid X="-1" Y="-1" />
+            <Grid X="1" Y="-1" />
+        </Grids>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="-0.5" />
+                <Size X="3" Y="2" />
+            </BoxCollider>
+        </Colliders>
+        <ResourceRequirement Quantity="10">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="8">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <InteractCells>
+            <Cell X="0" Y="0" />
+            <Cell X="-1" Y="0" />
+            <Cell X="1" Y="0" />
+            <Cell X="0" Y="-1" />
+            <Cell X="-1" Y="-1" />
+            <Cell X="1" Y="-1" />
+            <Cell X="-2" Y="0" />
+            <Cell X="2" Y="0" />
+            <Cell X="-2" Y="-1" />
+            <Cell X="2" Y="-1" />
+            <Cell X="0" Y="-2" />
+        </InteractCells>
+    </BadBay>
+
+    <!-- Inside, on a wall: the only switch of the hunt. -->
+    <BadConsole Id="BadConsole" Tier="2" Category="Device">
+        <Exclude Rule="Block" />
+        <Exclude Rule="Devices" />
+        <Exclude Rule="Furniture" />
+        <BasePowerUsage Value="1" />
+        <DisplayName Value="B.A.D. Console" />
+        <PrefabSummary>Turned on, it lets every docked B.A.D. hunt whatever moves near its cage, the crew included. Turned off, it only keeps the drone from leaving again: one that is out comes back when it is done. Needs power.</PrefabSummary>
+        <Sprite Name="Panel" SizeX="1" SizeY="1" Layer="Devices" Order="0">
+            <TextureRef Id="BadConsole_Dif" />
+        </Sprite>
+        <Sprite Name="Lever" SizeX="1" SizeY="1" Layer="Devices" Order="1">
+            <TextureRef Id="BadConsoleLever_Dif" />
+        </Sprite>
+        <Sprite Name="Eyes" SizeX="1" SizeY="1" Layer="Devices" Order="2">
+            <TextureRef Id="BadConsoleEyes_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="1" Displacement="1" />
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0" />
+                <Size X="1" Y="1" />
+            </BoxCollider>
+        </Colliders>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="1">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <InteractCells>
+            <Cell X="0" Y="0" />
+            <Cell X="0" Y="-1" />
+        </InteractCells>
+    </BadConsole>
+</Defs>

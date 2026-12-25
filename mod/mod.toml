@@ -1,0 +1,13 @@
+id = "bad"
+name = "B.A.D."
+version = "0.6.3"
+author = "ajeje"
+version_message = "First public version. Needs the C.E.D. mod, enabled and above this one in the list."
+description = "It's just a fishing station. With a bad temper. And teeth... lots of teeth. Somebody had nothing to do, and a C.E.D. Build a B.A.D. from a C.E.D. Mk I, a B.A.D. Cage under the hull and a B.A.D. Console inside, both on the power network. Have a sailor dock the drone and turn the console on: it leaves by itself, bites whatever comes within 30 metres, and follows it up to 60. Your swimming crew moves too. Nobody can call it back: it returns when nothing moves any more, or when its battery runs low. It is a predator, not a weapon: it hunts what is peaceful or small, a reef shark at most, and runs from anything bigger. Whales have a tail and use it."
+requires = ["ced >= 0.7.1"]
+assets = [
+"Data/BAD.xml",
+]
+
+[torpediaml]
+required_version = "0.6.0"
